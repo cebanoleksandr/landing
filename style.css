@@ -1,0 +1,492 @@
+/* Основні налаштування */
+:root {
+    --bg-color: #0b0b0b;
+    --card-bg: #1a1a1a;
+    --accent-color: #ff2d55; /* Рожевий як на кнопках */
+    --text-main: #ffffff;
+    --text-muted: #b0b0b0;
+    --transition: 0.3s ease;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Оновлений Хедер */
+header {
+    background: #0b0b0b;
+    position: absolute;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    padding: 20px 0;
+}
+
+nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 0.9rem;
+    opacity: 0.8;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    opacity: 1;
+    color: var(--accent-color);
+}
+
+/* Оновлений Hero */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    background: url('img/hero.jpg') no-repeat center center; /* Використовуй фонове фото гурту */
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    padding: 100px 5% 50px;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(0,0,0,0.9) 30%, rgba(0,0,0,0.4) 100%);
+    z-index: 1;
+}
+
+.hero-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.hero-content {
+    max-width: 650px; /* Обмежуємо ширину тексту як на макеті */
+    text-align: left;
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: white;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.hero-description, .hero-cta-text {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.hero-description b, .hero-description strong {
+    color: #00d4ff; /* Блакитний акцент як у тексті на макеті */
+}
+
+.btn-main {
+    margin-top: 20px;
+    padding: 15px 40px;
+    background-color: #ffcc00; /* Колір кнопки на макеті жовтуватий */
+    color: #000;
+    border: none;
+    padding: 12px 24px;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: var(--transition);
+    text-transform: uppercase;
+}
+
+/* Адаптивність для Hero */
+@media (max-width: 768px) {
+    .hero {
+        text-align: center;
+    }
+    .hero-content {
+        margin: 0 auto;
+    }
+    .hero-overlay {
+        background: rgba(0,0,0,0.7);
+    }
+}
+
+/* Кнопки */
+.btn-ticket, .btn-send {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: var(--transition);
+    text-transform: uppercase;
+}
+
+.btn-main:hover, .btn-ticket:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px var(--accent-color);
+}
+
+/* Таблиця концертів */
+.concerts {
+    padding: 100px 5%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.table-container {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 12px;
+    overflow-x: auto; /* Для мобільних */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th {
+    text-align: left;
+    color: var(--text-muted);
+    padding: 15px;
+    border-bottom: 1px solid #333;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #222;
+}
+
+/* Форма */
+.contact {
+    padding: 80px 5%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input, textarea {
+    background: #222;
+    border: 1px solid #444;
+    padding: 15px;
+    color: white;
+    border-radius: 4px;
+}
+
+input:focus, textarea:focus {
+    outline: 2px solid var(--accent-color);
+    border-color: transparent;
+}
+
+/* Pop-up (Модалка) */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8);
+}
+
+.modal-content {
+    background-color: var(--card-bg);
+    margin: 15% auto;
+    padding: 40px;
+    border: 1px solid var(--accent-color);
+    width: 300px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.close {
+    float: right;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* Адаптивність */
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2rem; }
+    nav ul { display: none; } /* Для простоти сховали меню, можна додати гамбургер */
+    
+    th, td {
+        font-size: 0.8rem;
+        padding: 10px 5px;
+    }
+}
+
+/* Секція Учасників */
+.members-section {
+    padding: 80px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.members-section h2 {
+    margin-bottom: 40px;
+    font-size: 2.5rem;
+}
+
+.members-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.member-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: var(--transition);
+    position: relative;
+}
+
+.member-card:hover {
+    transform: translateY(-10px);
+}
+
+.member-img-wrapper img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    filter: grayscale(50%);
+    transition: var(--transition);
+}
+
+.member-card:hover img {
+    filter: grayscale(0%);
+}
+
+.member-info {
+    padding: 15px;
+    background: rgba(26, 26, 26, 0.9);
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+}
+
+/* Секція Історії */
+.history-section {
+    padding: 100px 5%;
+    background: linear-gradient(90deg, #1f1f1f 0%, #302b2b 50%, #1a0a0a 100%);
+}
+
+.history-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.history-text {
+    flex: 1;
+}
+
+.history-text h2 {
+    margin-bottom: 25px;
+    font-size: 2.5rem;
+}
+
+.history-text p {
+    margin-bottom: 15px;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+.history-image {
+    flex: 1;
+}
+
+.history-image img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(255, 45, 85, 0.2);
+}
+
+/* Адаптивність для Історії */
+@media (max-width: 900px) {
+    .history-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    .history-image {
+        order: -1; /* Картинка зверху на мобільних */
+    }
+}
+
+/* Секція Контактів та Мапи */
+.contact-section {
+    padding: 80px 5%;
+    background: linear-gradient(270deg, #1f1f1f 0%, #302b2b 50%, #1a0a0a 100%);
+}
+
+.contact-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Дві колонки */
+    gap: 40px;
+}
+
+.form-wrapper h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.form-wrapper p {
+    color: var(--text-muted);
+    margin-bottom: 25px;
+}
+
+.map-wrapper h3 {
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+.map-wrapper {
+    background: var(--card-bg);
+    padding: 15px;
+    border-radius: 15px;
+}
+
+/* Футер */
+footer {
+    background: #050505;
+    padding: 40px 5%;
+    border-top: 1px solid #222;
+}
+
+.footer-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-info p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.footer-socials a {
+    color: var(--text-main);
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.footer-socials a:hover {
+    color: var(--accent-color);
+}
+
+/* Адаптивність для контактів */
+@media (max-width: 850px) {
+    .contact-container {
+        grid-template-columns: 1fr; /* На мобільних одна колонка */
+    }
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    .footer-socials a {
+        margin: 0 10px;
+    }
+}
+
+.text-blue {
+    color: #00d4ff;
+}
+
+#backToTop {
+    display: block;
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 99;
+    border: none;
+    outline: none;
+    background-color: var(--accent-color);
+    color: white;
+    cursor: pointer;
+    padding: 15px;
+    border-radius: 50%;
+    font-size: 20px;
+    font-weight: bold;
+    width: 50px;
+    height: 50px;
+    transition: opacity 0.4s, visibility 0.4s, transform 0.3s;
+    opacity: 0;
+    visibility: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+#backToTop:hover {
+    background-color: #ff5577;
+    transform: scale(1.1);
+}
+
+#backToTop.show {
+    opacity: 1;
+    visibility: visible;
+}
